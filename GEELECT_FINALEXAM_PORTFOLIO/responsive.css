@@ -1,0 +1,282 @@
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.performer-card,
+.place-card {
+  min-width: 0;
+}
+
+.content-card > img,
+.performer-card > img,
+.place-card > img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.content-card > .poster-image {
+  object-fit: contain;
+  background: #050509;
+}
+
+.performer-card > img {
+  object-position: center top;
+}
+
+@media (max-width: 950px) {
+  html {
+    scroll-padding-top: 76px;
+  }
+
+  .site-header {
+    min-height: 64px;
+    height: auto;
+    padding: 8px 6vw;
+    gap: 8px 12px;
+  }
+
+  .site-header:not(.menu-ready) {
+    position: relative;
+    flex-wrap: wrap;
+  }
+
+  .main-nav {
+    flex: 0 0 100%;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .menu-ready .menu-toggle {
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .menu-ready .main-nav {
+    display: none;
+    position: absolute;
+    inset: 100% 0 auto;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    max-height: calc(100vh - 64px);
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
+    padding: 8px 6vw 12px;
+    background: #0d1122;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .menu-toggle[aria-expanded="true"] + .main-nav {
+    display: flex;
+  }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: .95rem;
+  }
+
+  .nav-link.active {
+    background: var(--panel2);
+  }
+
+  .nav-link.active::after {
+    display: none;
+  }
+
+  .menu-toggle:focus-visible,
+  .nav-link:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: -2px;
+  }
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: clamp(54px, 9vw, 76px) 6vw;
+    overflow-wrap: anywhere;
+  }
+
+  .hero,
+  .intro-grid,
+  .performer-grid,
+  .place-grid,
+  .analysis-grid,
+  .perspectives,
+  .comparison-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero {
+    min-height: auto;
+    gap: 28px;
+  }
+
+  .hero-art {
+    width: min(100%, 420px);
+    height: auto;
+    aspect-ratio: 1.08;
+    justify-self: center;
+  }
+
+  .orbit-a {
+    width: 90%;
+    height: 57%;
+  }
+
+  .orbit-b {
+    width: 96%;
+    height: 69%;
+  }
+
+  .art-card {
+    width: 55%;
+    height: 77%;
+    padding: clamp(14px, 4vw, 24px);
+  }
+
+  .card-back {
+    transform: rotate(-12deg) translate(-19%, 2%);
+  }
+
+  .card-front {
+    transform: rotate(8deg) translate(17%, 2%);
+  }
+
+  .card-back b,
+  .card-front strong {
+    font-size: clamp(1.25rem, 5vw, 2rem);
+  }
+
+  .art-symbol {
+    font-size: clamp(2.35rem, 9vw, 4rem);
+    line-height: 1;
+  }
+
+  .floating-chip {
+    padding: 6px 9px;
+    font-size: clamp(.48rem, 1.6vw, .62rem);
+  }
+
+  .chip-top {
+    top: 8%;
+  }
+
+  .chip-bottom {
+    bottom: 7%;
+  }
+
+  h1 {
+    font-size: clamp(2.35rem, 7.7vw, 3.9rem);
+  }
+
+  h2,
+  .intro-grid h2,
+  .reflection h2 {
+    font-size: clamp(1.95rem, 6.8vw, 3.1rem);
+  }
+
+  .hero-actions {
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin-top: 24px;
+  }
+
+  .button,
+  .text-link,
+  .back-top {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .hero-meta {
+    margin-top: 24px;
+  }
+
+  .intro-grid,
+  .section-heading,
+  .analysis-grid {
+    gap: 16px;
+  }
+
+  .intro-grid h2,
+  .section-heading {
+    margin-bottom: 22px;
+  }
+
+  .intro-text {
+    padding-top: 0;
+  }
+
+  .student-details > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  .card-body,
+  .performer-info,
+  .place-content,
+  .analysis-panel,
+  .perspective-card,
+  .comparison {
+    padding: clamp(18px, 5vw, 30px);
+  }
+
+  .section p,
+  .example-box small {
+    text-align: start !important;
+  }
+
+  .card-body p {
+    text-indent: 0;
+  }
+
+  .section-description,
+  .card-body p,
+  .performer-info p,
+  .place-content p,
+  .analysis-grid p,
+  .analysis-panel > p:not(.section-kicker),
+  .comparison p,
+  .reference-list p {
+    font-size: 1rem;
+  }
+
+  .tag-row,
+  .signature {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+
+  .tag-row b {
+    text-align: start;
+  }
+
+  .definition-strip {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .reference-list div {
+    gap: 14px;
+  }
+
+  .site-footer {
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    padding: 16px 6vw;
+  }
+}
